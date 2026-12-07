@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lineer Pişmiş Döner Hattı | Kübik Gıda İnovasyon Danışmanlık</title>
+  <meta name="description" content="Endüstriyel dikey döner robotlarının 10 operasyonel sorunu, varsayımsal fire karşılaştırma modeli ve Kübik Lineer Pişmiş Döner Hattı çözümü.">
+  <link rel="icon" type="image/png" href="assets/kubik-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html" aria-label="Kübik Gıda İnovasyon Danışmanlık Anasayfa">
+        <img class="brand-logo" src="assets/kubik-logo.png" alt="Kübik Gıda İnovasyon Danışmanlık" width="126" height="44">
+      </a>
+
+      <nav class="site-nav" aria-label="Ana menü">
+        <a class="nav-link" href="danismanlik.html">Üretim Danışmanlığı</a>
+        <a class="nav-link" href="lineer-hat.html" aria-current="page">Lineer Hat</a>
+        <a class="nav-link" href="robotik-baton.html">Robotik Hat</a>
+        <a class="nav-link" href="kubik-robot.html">Kübik Robot</a>
+        <a class="nav-link" href="hakkimizda.html">Hikâyemiz</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobil-menu" aria-label="Menüyü aç veya kapat">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobil-menu" data-mobile-drawer data-open="false" aria-label="Mobil menü">
+    <a class="nav-link" href="index.html">Anasayfa</a>
+    <a class="nav-link" href="danismanlik.html">Üretim Danışmanlığı</a>
+    <a class="nav-link" href="lineer-hat.html" aria-current="page">Lineer Pişmiş Döner Hattı</a>
+    <a class="nav-link" href="robotik-baton.html">Robotik Hat</a>
+    <a class="nav-link" href="kubik-robot.html">Kübik Döner Robotu</a>
+    <a class="nav-link" href="hakkimizda.html">Hikâyemiz</a>
+  </nav>
+
+  <main id="icerik">
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <div>
+          <h1>Lineer Pişmiş Döner Hattı</h1>
+          <p class="page-hero-lead">Dilimlenmiş dönerin bant üzerinde sürekli pişirilmesiyle maliyeti ve kalite değişkenliğini azaltmayı hedefleyen yöntem.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="iletisim.html?hat=lineer">Bu hat için demo planlayın</a>
+            <a class="btn btn-outline-light" href="#fire-senaryosu">Fire hesaplama modeli</a>
+          </div>
+        </div>
+        <div class="page-hero-media">
+          <img src="assets/lineer-tesis.jpg" alt="Hijyen donanımlı üretim mühendisinin tabletle izlediği üç bölgeli lineer pişmiş döner hattı" width="1448" height="1086" style="object-position: center 20%;">
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-paper">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Endüstriyel döner robotlarında karşılaşılan 10 sorun alanı</h2>
+          <p class="section-lead">Mevcut dikey döner pişirme ve otomatik kesim sistemlerini 10 ana başlık altında inceliyoruz. Tablo potansiyel işletme sorunlarını gösterir; her fabrikada aynı düzeyde gerçekleştiği varsayılmamalıdır.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Sorun alanı</th>
+                <th>Fabrikaya olası etkisi</th>
+                <th>Öncelik</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1. Yanık ve yetersiz pişmiş ürün</td>
+                <td>Fire, yeniden işlem, kalite dalgalanması</td>
+                <td><span class="priority-pill priority-critical">Çok yüksek</span></td>
+              </tr>
+              <tr>
+                <td>2. Yüksek enerji tüketimi</td>
+                <td>Artan kg başına enerji maliyeti</td>
+                <td><span class="priority-pill priority-critical">Çok yüksek</span></td>
+              </tr>
+              <tr>
+                <td>3. İşçilik ihtiyacı</td>
+                <td>Personel maliyeti, vardiya organizasyonu</td>
+                <td><span class="priority-pill priority-high">Yüksek</span></td>
+              </tr>
+              <tr>
+                <td>4. Pişirme kapasitesi ve çevrim süresi</td>
+                <td>Darboğaz, düşük hat verimliliği</td>
+                <td><span class="priority-pill priority-critical">Çok yüksek</span></td>
+              </tr>
+              <tr>
+                <td>5. Etin pişme sırasında ağırlık kaybı</td>
+                <td>Satılabilir ürün miktarında azalma</td>
+                <td><span class="priority-pill priority-critical">Çok yüksek</span></td>
+              </tr>
+              <tr>
+                <td>6. Büyük döner bloklarının hazırlanması</td>
+                <td>İşçilik, taşıma, şoklama ve depolama maliyetleri</td>
+                <td><span class="priority-pill priority-high">Yüksek</span></td>
+              </tr>
+              <tr>
+                <td>7. Temizlik ve hijyen</td>
+                <td>Üretim duruşu, su ve kimyasal tüketimi</td>
+                <td><span class="priority-pill priority-high">Yüksek</span></td>
+              </tr>
+              <tr>
+                <td>8. Bakım ve mekanik arızalar</td>
+                <td>Plansız duruş, yedek parça maliyeti</td>
+                <td><span class="priority-pill priority-high">Orta ve yüksek</span></td>
+              </tr>
+              <tr>
+                <td>9. Ürün standardizasyonu</td>
+                <td>Renk, kalınlık, doku ve lezzet farklılıkları</td>
+                <td><span class="priority-pill priority-high">Yüksek</span></td>
+              </tr>
+              <tr>
+                <td>10. Yatırım ve kapasite artırımı</td>
+                <td>Sermaye ihtiyacı ve kapasite esnekliği</td>
+                <td><span class="priority-pill priority-high">Yüksek</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">10 başlıkta operasyonel darboğazların teknik analizi</h2>
+          <p class="section-lead">Detaylı mühendislik değerlendirmesini görmek için ilgili başlığa tıklayabilirsiniz.</p>
+        </div>
+
+        <div class="accordion-list">
+          <article class="accordion-item">
+            <button class="accordion-trigger" type="button" data-toggle-panel aria-expanded="true" aria-controls="lin-1">
+              <span class="accordion-heading"><span class="accordion-num">01</span>Pişirme homojenliğinin sağlanmasındaki güçlükler</span>
+              <span class="accordion-sign" data-sign>-</span>
+            </button>
+            <div class="accordion-panel" id="lin-1">
+              <p>Dikey döner blokları pişerken yüzey geometrisi ve çapı sürekli değişir. Bunun sonucunda ısıtıcıyla et yüzeyi arasındaki mesafe değişebilir, üst ve alt bölgeler farklı hızlarda pişebilir, bazı bölgelerde aşırı kızarma ve bazılarında yetersiz pişme görülebilir. Otomatik kesme sisteminin pişirme hızıyla senkronize çalışması gerekir.</p>
+              <p>Sensörlü ve bölgesel ısı kontrolü sağlayan yeni nesil robot teknolojileri bu etkiyi azaltmaya çalışır; dolayısıyla sorun tüm mevcut robotlarda aynı düzeyde görülmez.</p>
+            </div>
+          </article>
+
+          <article class="accordion-item">
+            <button class="accordion-trigger" type="button" data-toggle-panel aria-expanded="false" aria-controls="lin-2">
+              <span class="accordion-heading"><span class="accordion-num">02</span>Yanık ve az pişmiş ürün kaynaklı fire</span>
+              <span class="accordion-sign" data-sign>+</span>
+            </button>
+            <div class="accordion-panel" id="lin-2" hidden>
+              <p>Pişirme sırasında aşırı kızaran parçaların ayrılması veya yeterince pişmemiş parçaların yeniden işlenmesi gerekebilir. Bu durum net ürün verimini azaltabilir. Ayrıca kesim kalınlığının değişmesi, aynı partide farklı pişme özelliklerine sahip dilimlerin oluşmasına neden olur.</p>
+            </div>
+          </article>
+
+          <article class="accordion-item">
+            <button class="accordion-trigger" type="button" data-toggle-panel aria-expanded="false" aria-controls="lin-3">
+              <span class="accordion-heading"><span class="accordion-num">03</span>Pişirme kaynaklı ağırlık kaybı ve fire ayrımı</span>
+              <span class="accordion-sign" data-sign>+</span>
+            </button>
+            <div class="accordion-panel" id="lin-3" hidden>
+              <p>Etin ısıl işlem sırasında su ve yağ kaybetmesi doğaldır, ancak gereğinden fazla pişirme satılabilir ürün verimini düşürür. Doğru analiz için iki kavramı ayırmak gerekir:</p>
+              <ul>
+                <li><strong>Pişirme kaybı:</strong> Isıl işlem nedeniyle oluşan ağırlık azalması.</li>
+                <li><strong>Ürün firesi:</strong> Yanma, uygunsuzluk, mekanik kayıp veya diğer nedenlerle satılamayan ürün.</li>
+              </ul>
+              <p>Bu iki kalemin tek hesapta birleştirilmesi tasarruf analizini yanıltabilir.</p>
+            </div>
+          </article>
+
+          <article class="accordion-item">
+            <button class="accordion-trigger" type="button" data-toggle-panel aria-expanded="false" aria-controls="lin-4">
+              <span class="accordion-heading"><span class="accordion-num">04</span>Isı transferi ve enerji verimliliği</span>
+              <span class="accordion-sign" data-sign>+</span>
+            </button>
+            <div class="accordion-panel" id="lin-4" hidden>
+              <p>Dikey radyan sistemlerde enerjinin bir bölümü et yüzeyine aktarılırken bir bölümü ortama, ekipman yüzeylerine ve egzoz havasına gider. Açık pişirme bölgesindeki ısı kaybı, değişen mesafe, kısmi yükte çalışma, egzoz debisi ve bekleme sırasındaki enerji tüketimi birim maliyeti etkiler. Modern ısı kalkanları ve otomatik gaz kontrolü bu kayıpları azaltmak için tasarlanmaktadır.</p>
+            </div>
+          </article>
+
+          <article class="accordion-item">
+            <button class="accordion-trigger" type="button" data-toggle-panel aria-expanded="false" aria-controls="lin-5">
+              <span class="accordion-heading"><span class="accordion-num">05</span>Üretim kapasitesinin dalgalanması</span>
+              <span class="accordion-sign" data-sign>+</span>
+            </button>
+            <div class="accordion-panel" id="lin-5" hidden>
+              <p>Döner bloğunun çapı küçüldükçe ısıl davranış ve kesim koşulları değişir. Sabit kesim hızı kullanıldığında pişirme ve kesim süreçleri uyumsuz hale gelebilir. Fabrika açısından asıl ölçüt robotun et yükleme kapasitesi değil, vardiya sonunda elde edilen net ve uygun pişmiş ürün miktarıdır.</p>
+            </div>
+          </article>
+
+          <article class="accordion-item">
+            <button class="accordion-trigger" type="button" data-toggle-panel aria-expanded="false" aria-controls="lin-6">
+              <span class="accordion-heading"><span class="accordion-num">06</span>Çok sayıda robotun koordinasyonu</span>
+              <span class="accordion-sign" data-sign>+</span>
+            </button>
+            <div class="accordion-panel" id="lin-6" hidden>
+              <p>Büyük tesislerde birden fazla robotun eş zamanlı çalıştırılması; bağımsız pişirme ve kesim kontrolü, her robotun performansının izlenmesi, toplama konveyörlerinin senkronizasyonu, arıza izolasyonu ile bakım ve vardiya programlarının koordinasyonunu gerektirir.</p>
+            </div>
+          </article>
+
+          <article class="accordion-item">
+            <button class="accordion-trigger" type="button" data-toggle-panel aria-expanded="false" aria-controls="lin-7">
+              <span class="accordion-heading"><span class="accordion-num">07</span>Otomasyona rağmen devam eden personel ihtiyacı</span>
+              <span class="accordion-sign" data-sign>+</span>
+            </button>
+            <div class="accordion-panel" id="lin-7" hidden>
+              <p>Otomatik robotlar kesim işçiliğini önemli ölçüde azaltır; ancak büyük şişlerin hazırlanması ve yüklenmesi, pişme kalitesinin izlenmesi, ürün transferi, sanitasyon ve bıçak değişimi gibi süreçler devam eder. Personel tasarrufu her zaman mevcut hat organizasyonuna göre hesaplanmalıdır.</p>
+            </div>
+          </article>
+
+          <article class="accordion-item">
+            <button class="accordion-trigger" type="button" data-toggle-panel aria-expanded="false" aria-controls="lin-8">
+              <span class="accordion-heading"><span class="accordion-num">08</span>Hijyen ve temizlik kaynaklı duruşlar</span>
+              <span class="accordion-sign" data-sign>+</span>
+            </button>
+            <div class="accordion-panel" id="lin-8" hidden>
+              <p>Yağ, protein ve pişirme kalıntıları bıçaklarda, ısıtıcı çevresinde ve temas yüzeylerinde birikebilir. Bu birikim temizlik süresini, su ve deterjan tüketimini ile temizlik kaynaklı üretim duruşlarını artırır. Sökülebilir kesiciler ve hareketli paneller temizliği kolaylaştırmak amacıyla geliştirilmektedir.</p>
+            </div>
+          </article>
+
+          <article class="accordion-item">
+            <button class="accordion-trigger" type="button" data-toggle-panel aria-expanded="false" aria-controls="lin-9">
+              <span class="accordion-heading"><span class="accordion-num">09</span>Bakım ve duruş maliyetleri</span>
+              <span class="accordion-sign" data-sign>+</span>
+            </button>
+            <div class="accordion-panel" id="lin-9" hidden>
+              <p>Kesici bıçaklar, bileme mekanizmaları, motorlar, sensörler ve kontrol sistemleri periyodik bakım gerektirir. Fabrikanın değerlendirmesi gereken ölçüt yalnızca arıza sayısı değil, arızanın üretimi kaç dakika durdurduğu ve kaç kilogram net ürün kaybı yarattığıdır.</p>
+            </div>
+          </article>
+
+          <article class="accordion-item">
+            <button class="accordion-trigger" type="button" data-toggle-panel aria-expanded="false" aria-controls="lin-10">
+              <span class="accordion-heading"><span class="accordion-num">10</span>Yatırım maliyeti ve kapasite artırımı</span>
+              <span class="accordion-sign" data-sign>+</span>
+            </button>
+            <div class="accordion-panel" id="lin-10" hidden>
+              <p>Kapasite artışı yeni robot, pişirme ünitesi, taşıma ekipmanı ve ek alanla birlikte elektrik, gaz, havalandırma ve personel altyapısını da etkileyebilir. Modüler robot hatlarının kapasiteyi aşamalı artırma avantajı da yatırım karşılaştırmasında dikkate alınmalıdır.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-paper" id="fire-senaryosu">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Sorunların fabrikaya parasal etkisi nasıl ölçülür?</h2>
+          <p class="section-lead">Günlük 10.000 kg çiğ ürün işleyen bir fabrika için hazırlanmış varsayımsal karşılaştırma yöntemidir. Değerler sektör ortalaması değildir; kendi tesis verilerinizi girerek test edebilirsiniz.</p>
+        </div>
+
+        <div class="calc-panel" data-fire-calc>
+          <div class="calc-inputs">
+            <div class="field-group full">
+              <label class="field-label" for="calc-daily-kg">Günlük işlenen çiğ ürün (kg)</label>
+              <input class="field-input tabular" id="calc-daily-kg" type="number" min="100" step="100" value="10000">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="calc-unit-price">Ürün değeri (€ / kg)</label>
+              <input class="field-input tabular" id="calc-unit-price" type="number" min="1" step="0.5" value="7">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="calc-work-days">Yıllık üretim günü</label>
+              <input class="field-input tabular" id="calc-work-days" type="number" min="1" max="365" step="5" value="250">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="calc-current-loss">Mevcut fire (%)</label>
+              <input class="field-input tabular" id="calc-current-loss" type="number" min="0" max="40" step="0.5" value="10">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="calc-target-loss">Lineer Pişmiş Döner Hattı Firesi</label>
+              <div class="field-locked-wrap">
+                <input class="field-input tabular field-input-locked" id="calc-target-loss" type="text" value="%0.5" readonly aria-readonly="true">
+                <svg class="field-lock-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-results">
+            <div class="calc-stat-row">
+              <div class="calc-stat">
+                <div class="calc-stat-label">Günlük teorik ürün kazanımı</div>
+                <div class="calc-stat-value" data-out-daily-gain>950 kg / gün</div>
+              </div>
+              <div class="calc-stat">
+                <div class="calc-stat-label">Yıllık teorik ürün kazanımı</div>
+                <div class="calc-stat-value" data-out-annual-kg>237.500 kg / yıl</div>
+              </div>
+              <div class="calc-stat">
+                <div class="calc-stat-label">Yıllık brüt ürün değeri (örnek senaryo)</div>
+                <div class="calc-stat-value accent" data-out-annual-eur>€1.662.500</div>
+              </div>
+            </div>
+
+            <p style="font-size: var(--text-xs); color: var(--color-on-dark-2);">Bu hesap yalnızca aynı şekilde tanımlanmış fire kategorilerinin karşılaştırılması için geçerlidir. Net kazanç hesabında üretim maliyetleri, geri kazanım ve ek işletme giderleri ayrıca değerlendirilmelidir.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Fabrikanın problemi ve lineer sistemin hedeflediği çözüm</h2>
+          <p class="section-lead">Kübik Lineer Pişmiş Döner Hattı, kılıf dolumdan ön dilimlemeye, bant pişirmeden soğutmaya kadar maliyet ve kalite değişkenliğini azaltmayı hedefleyen alternatif bir üretim yöntemidir.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Fabrikanın problemi</th>
+                <th>Lineer sistemin hedeflediği çözüm</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Değişken pişirme koşulları</td>
+                <td>İnce dilimlerin kontrollü bant üzerinde pişirilmesi</td>
+              </tr>
+              <tr>
+                <td>Radyan ısı kayıpları</td>
+                <td>Kontrollü ve yalıtılmış pişirme bölgesi</td>
+              </tr>
+              <tr>
+                <td>Yanık ve az pişmiş dilimler</td>
+                <td>Bant hızı ve sıcaklık profiliyle standart pişirme</td>
+              </tr>
+              <tr>
+                <td>Büyük döner şişlerinin hazırlanması</td>
+                <td>Kılıf dolum ve ön dilimleme yöntemi</td>
+              </tr>
+              <tr>
+                <td>Robot başına değişen üretim hızı</td>
+                <td>Sürekli akışlı üretim</td>
+              </tr>
+              <tr>
+                <td>Manuel transfer işlemleri</td>
+                <td>Dilimleme, pişirme ve soğutma entegrasyonu</td>
+              </tr>
+              <tr>
+                <td>Yüksek personel ihtiyacı</td>
+                <td>Hat boyunca otomasyon</td>
+              </tr>
+              <tr>
+                <td>Değişken dilim kalınlığı</td>
+                <td>Endüstriyel dilimleyici ile kontrollü kalınlık</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="gallery-3" style="margin-top: var(--space-8);">
+          <figure class="figure-card">
+            <img src="assets/lineer-kilif-1.jpg" alt="Kılıf dolum istasyonunda tartımlı standart torpido hazırlığı" width="1400" height="1050" loading="lazy" style="aspect-ratio: 4/3; object-fit: cover;">
+            <figcaption class="figure-caption">1. Kılıf dolum ve standart gramajlı ön hazırlık aşaması.</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="assets/lineer-raf.jpg" alt="AISI 304 paslanmaz çelik döndürmeli ön pişirme rafı" width="1008" height="1199" loading="lazy" style="aspect-ratio: 4/3; object-fit: cover;">
+            <figcaption class="figure-caption">2. AISI 304 paslanmaz çelik döndürmeli ön işlem rafı.</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="assets/lineer-onpisirme.jpg" alt="KATLA liftli daldırma ön pişirme tankı ve dört adımlı çalışma süreci" width="1500" height="1000" loading="lazy" style="aspect-ratio: 4/3; object-fit: cover;">
+            <figcaption class="figure-caption">3. KATLA liftli daldırma ön pişirme tankı (70 °C kontrollü süreç).</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="assets/lineer-havuz.jpg" alt="KATLA paslanmaz çelik lineer pişmiş döner ön işlem tankı" width="1400" height="933" loading="lazy" style="aspect-ratio: 4/3; object-fit: cover;">
+            <figcaption class="figure-caption">4. KATLA sıcak su ön işlem havuzunda homojen merkez pişirme.</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="assets/lineer-dilimleme.jpg" alt="Marel Treif Hawk endüstriyel dilimleme makinesinde kontrollü dilimleme" width="1448" height="1086" loading="lazy" style="aspect-ratio: 4/3; object-fit: cover;">
+            <figcaption class="figure-caption">5. Marel Treif Hawk ile eşit kalınlıkta endüstriyel ön dilimleme.</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="assets/lineer-bant.jpg" alt="Dilimlenmiş ürünlerin üç bölgeli tel bant üzerinde sürekli lineer pişirilmesi" width="1600" height="900" loading="lazy" style="aspect-ratio: 4/3; object-fit: cover;">
+            <figcaption class="figure-caption">6. Kontrollü bant üzerinde sürekli lineer son pişirme aşaması.</figcaption>
+          </figure>
+        </div>
+
+        <div class="notice-box" style="margin-top: var(--space-6);">
+          <strong>Pilot doğrulama notu:</strong> Lineer sistemin de kendi teknik riskleri bulunmaktadır. Tel banda yapışma, yağ damlaması, temizlik süresi ve tüm dilimlerde güvenli iç pişme sıcaklığının sağlanması her tesisin kendi reçetesine göre pilot aşamada doğrulanır.
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-inner">
+        <div class="cta-copy">
+          <h2>Lineer pişirme yöntemini tesisinizde ölçelim</h2>
+          <p>Mevcut pişirme hattınızın fire, enerji ve işçilik verilerini birlikte inceleyip küçük ölçekli demo kapsamını belirleyelim.</p>
+        </div>
+        <div class="cta-buttons">
+          <a class="btn btn-primary" href="iletisim.html?hat=lineer">Lineer hat için demo planlayın</a>
+          <a class="btn btn-outline-light" href="robotik-baton.html">Robotik Baton Hattını inceleyin</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img class="footer-mark" src="assets/kubik-mark.png" alt="Kübik amblemi" width="46" height="46">
+            <div class="footer-brand-name">
+              <strong>Kübik</strong>
+              <span>Gıda İnovasyon Danışmanlık</span>
+            </div>
+          </div>
+          <p class="footer-desc">Kübik, adını bir döner bloğundan aldı. Bugün o bloğu ortaya çıkaran bakış açısını endüstriyel döner üretiminin bütününe taşıyor.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Çözümler</h3>
+          <ul class="footer-links">
+            <li><a href="danismanlik.html">Üretim Danışmanlığı</a></li>
+            <li><a href="lineer-hat.html">Lineer Pişmiş Döner Hattı</a></li>
+            <li><a href="robotik-baton.html">Robotik Baton Döner Hattı</a></li>
+            <li><a href="kubik-robot.html">Kübik Döner Robotu</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Kurumsal</h3>
+          <ul class="footer-links">
+            <li><a href="hakkimizda.html">Hikâyemiz</a></li>
+            <li><a href="iletisim.html">Üretim Demosu Planla</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>İletişim</h3>
+          <ul class="footer-links">
+            <li>Bülent Yergin, Kurucu / Danışman</li>
+            <li>İvedik OSB Mah. 1370 Cad. No 11/1, Yenimahalle, Ankara</li>
+            <li><a href="tel:+905322329162">+90 532 232 91 62</a></li>
+            <li><a href="mailto:bulentyergin@kubikdoner.com">bulentyergin@kubikdoner.com</a></li>
+            <li style="margin-top: var(--space-3); color: var(--color-on-dark); font-weight: 600;">Orta Avrupa</li>
+            <li>Ertan SÜATAÇ, Orta Avrupa Satış Müdürü</li>
+            <li>Teos Handel GmbH Import&amp;Export, Weinbergstrasse 26, 6300 Zug</li>
+            <li><a href="tel:+41786009535">+41 78 600 9535</a></li>
+            <li><a href="mailto:ertan@kubikdoner.com">ertan@kubikdoner.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Kübik Döner Danışmanlık Proje Dış Ticaret ve Sanayi Ltd. Şti. Tüm hakları saklıdır.</span>
+        <div class="footer-bottom-links">
+          <button type="button" data-open-kvkk>KVKK Aydınlatma Metni</button>
+          <a href="iletisim.html">Teklif ve Demo Talebi</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="modal-dialog" id="kvkk-dialog" aria-labelledby="kvkk-title">
+    <div class="modal-head">
+      <h2 id="kvkk-title">KVKK Aydınlatma Metni</h2>
+      <button class="btn btn-outline btn-sm" type="button" data-close-kvkk>Kapat</button>
+    </div>
+    <div class="modal-body">
+      <p>Kübik Döner Danışmanlık Proje Dış Ticaret ve Sanayi Ltd. Şti. (Kübik Gıda İnovasyon Danışmanlık) olarak 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında, demo ve danışmanlık talebiniz sırasında paylaştığınız iletişim ve firma bilgilerini yalnızca talebinizi değerlendirmek ve size dönüş yapmak amacıyla işliyoruz.</p>
+      <p>Paylaştığınız bilgiler üçüncü taraflarla ticari amaçla paylaşılmaz. Kişisel verilerinizle ilgili bilgi alma, düzeltme veya silme talepleriniz için <a href="mailto:bulentyergin@kubikdoner.com">bulentyergin@kubikdoner.com</a> adresinden bizimle iletişime geçebilirsiniz.</p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-primary btn-sm" type="button" data-close-kvkk>Anladım</button>
+    </div>
+  </dialog>
+
+  <script src="scripts/site.js" defer></script>
+</body>
+</html>

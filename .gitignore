@@ -1,0 +1,20 @@
+# Çalışma ve ham kaynak dosyaları (GitHub'a gönderilmez)
+.hallmark/
+docs/
+videolar/
+
+# Yerel yönetim aracı ve yedekler
+server.py
+yonetim.html
+scripts/yonetim.js
+styles/yonetim.css
+data/backups/
+README.md
+
+# Sistem, editör ve Python geçici dosyaları
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode/
+*.log

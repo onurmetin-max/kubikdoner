@@ -1,0 +1,101 @@
+/* hallmark */
+:root {
+  /* Palette: Cool Stainless Alabaster, Deep Kubik Midnight Navy, Kubik Crimson Ruby */
+  --color-paper: oklch(97.8% 0.006 248);
+  --color-paper-2: oklch(94.4% 0.009 248);
+  --color-surface: oklch(99.3% 0.005 248);
+  --color-studio: oklch(88.5% 0.008 258);
+
+  --color-navy: oklch(17.5% 0.044 256);
+  --color-navy-2: oklch(22.8% 0.046 256);
+  --color-navy-3: oklch(27.5% 0.042 256);
+  --color-footer: oklch(13.5% 0.036 256);
+  --color-backdrop: oklch(14% 0.03 256 / 0.65);
+
+  --color-ink: oklch(18% 0.036 256);
+  --color-ink-2: oklch(39% 0.024 256);
+  --color-ink-3: oklch(50% 0.018 256);
+
+  --color-on-dark: oklch(97.8% 0.005 248);
+  --color-on-dark-2: oklch(81% 0.014 252);
+  --color-on-dark-3: oklch(68% 0.016 252);
+
+  --color-accent: oklch(46% 0.188 25);
+  --color-accent-hover: oklch(39% 0.185 25);
+  --color-accent-on-dark: oklch(78% 0.135 25);
+  --color-accent-soft: oklch(95.5% 0.024 25);
+  --color-accent-border: oklch(82% 0.075 25);
+  --color-accent-ink: oklch(99.2% 0.005 248);
+
+  --color-wa: oklch(40% 0.135 152);
+  --color-wa-brand: oklch(54% 0.175 148);
+  --color-wa-brand-hover: oklch(47% 0.165 148);
+  --color-wa-soft: oklch(95% 0.022 152);
+  --color-wa-border: oklch(74% 0.085 152);
+
+  --color-emblem-eco: oklch(52% 0.13 142);
+  --color-emblem-co: oklch(45% 0.085 258);
+  --color-emblem-val: oklch(46% 0.188 25);
+
+  --color-hero-scrim-strong: oklch(13% 0.044 256 / 0.96);
+  --color-hero-scrim-mid: oklch(15% 0.044 256 / 0.86);
+  --color-hero-scrim-soft: oklch(17% 0.042 256 / 0.42);
+  --color-hero-scrim-zero: oklch(17% 0.042 256 / 0);
+
+  --color-line: oklch(88% 0.010 250);
+  --color-line-strong: oklch(76% 0.014 252);
+  --color-field-edge: oklch(52% 0.022 254);
+  --color-line-dark: oklch(31% 0.032 256);
+  --color-line-dark-strong: oklch(43% 0.034 256);
+
+  /* Typography */
+  --font-sans: 'Geologica', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-hero: clamp(2.25rem, 4.1vw, 3.5rem);
+  --text-h1: clamp(1.95rem, 3.2vw, 2.75rem);
+  --text-h2: clamp(1.5rem, 2.3vw, 2.1rem);
+  --text-h3: clamp(1.06rem, 1.3vw, 1.24rem);
+  --text-lead: clamp(1.04rem, 1.2vw, 1.16rem);
+  --text-body: 0.985rem;
+  --text-sm: 0.89rem;
+  --text-xs: 0.8125rem;
+
+  --leading-tight: 1.12;
+  --leading-snug: 1.28;
+  --leading-body: 1.62;
+
+  /* Spacing scale (4px rhythm) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  --space-band: clamp(3.25rem, 5.5vw, 5rem);
+  --space-hero-y: clamp(2.25rem, 4.2vw, 3.5rem);
+  --grid-gap: 1.5rem;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --container-max: 1240px;
+  --gutter: clamp(1.1rem, 3vw, 2.25rem);
+  --header-h: 76px;
+
+  /* Motion */
+  --dur-fast: 150ms;
+  --dur-base: 240ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,0 +1,157 @@
+{
+  "genel": {
+    "markaAdi": "Kübik Gıda İnovasyon Danışmanlık",
+    "sirketUnvani": "Kübik Döner Danışmanlık Proje Dış Ticaret ve Sanayi Ltd. Şti.",
+    "footerOzet": "Kübik, adını bir döner bloğundan aldı. Bugün o bloğu ortaya çıkaran bakış açısını endüstriyel döner üretiminin bütününe taşıyor.",
+    "merkez": {
+      "yetkili": "Bülent Yergin",
+      "gorev": "Kurucu / Danışman",
+      "telefon": "+90 532 232 91 62",
+      "whatsapp": "905322329162",
+      "eposta": "bulentyergin@kubikdoner.com",
+      "adres": "İvedik OSB Mah. 1370 Cad. No 11/1, Yenimahalle, Ankara",
+      "web": "www.kubikdoner.com"
+    },
+    "ofisler": [
+      {
+        "bolge": "Orta Avrupa",
+        "baslik": "Orta Avrupa Ofisi",
+        "yetkili": "Ertan SÜATAÇ",
+        "gorev": "Orta Avrupa Satış Müdürü",
+        "sirket": "Teos Handel GmbH Import&Export",
+        "telefon": "+41 78 600 9535",
+        "eposta": "ertan@kubikdoner.com",
+        "adres": "Weinbergstrasse 26, 6300 Zug"
+      }
+    ],
+    "kvkkParagraf1": "Kübik Döner Danışmanlık Proje Dış Ticaret ve Sanayi Ltd. Şti. (Kübik Gıda İnovasyon Danışmanlık) olarak 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında, demo ve danışmanlık talebiniz sırasında paylaştığınız iletişim ve firma bilgilerini yalnızca talebinizi değerlendirmek ve size dönüş yapmak amacıyla işliyoruz.",
+    "kvkkParagraf2": "Paylaştığınız bilgiler üçüncü taraflarla ticari amaçla paylaşılmaz. Kişisel verilerinizle ilgili bilgi alma, düzeltme veya silme talepleriniz için bulentyergin@kubikdoner.com adresinden bizimle iletişime geçebilirsiniz."
+  },
+  "anasayfa": {
+    "heroBaslik": "Döner üretiminde yenilikçi çözümler",
+    "heroAltBaslik": "Üretim yöntemini tesisinizde küçük ölçekli bir demoyla gösterelim, pilot üretimde birlikte ölçelim.",
+    "cozumlerBaslik": "Fabrika hattından satış noktasına üç çözüm alanı",
+    "cozumlerAciklama": "Mevcut ürününüzü, ekipmanınızı ve kapasitenizi yerinde değerlendiriyor; yatırım kararını pilot ölçümlere dayandırıyoruz.",
+    "ctaBaslik": "Üretime farklı açılardan bakar, iyileştirmeyi tesisinizde birlikte ölçeriz.",
+    "ctaAciklama": "Ürününüzü, günlük kapasitenizi ve mevcut hattınızı kısaca paylaşın. Demo kapsamını birlikte oluşturalım."
+  },
+  "danismanlik": {
+    "heroBaslik": "Üretim danışmanlığı",
+    "heroAciklama": "Ürün geliştirmeden hat tasarımına ve maliyet iyileştirmeye kadar tesisinize uygun çözümler geliştiriyoruz.",
+    "hizmetler": [
+      {
+        "id": "svc-1",
+        "baslik": "Robotik otomasyon ve süreç entegrasyonu",
+        "aciklama": "Robot kullanımına uygun istasyonları belirler, robotun mevcut ekipman ve operatörlerle nasıl çalışacağını planlarız.",
+        "aktif": true
+      },
+      {
+        "id": "svc-2",
+        "baslik": "Makine seçimi ve üretim hattı tasarımı",
+        "aciklama": "Ürün ölçüleri, kapasite ve tesis yerleşimine göre ekipman alternatiflerini değerlendirir, teknik ihtiyaçları ve kurulum sırasını belirleriz.",
+        "aktif": true
+      },
+      {
+        "id": "svc-3",
+        "baslik": "Yerinde Ar-Ge ve üretim demosu",
+        "aciklama": "Tesisinizde ürün ve süreç üzerinde birlikte çalışır, üretim yöntemini küçük ölçekli bir demoyla gösteririz. Pilot aşamada hangi sonuçların ölçüleceğini birlikte belirleriz.",
+        "aktif": true
+      },
+      {
+        "id": "svc-4",
+        "baslik": "Uzaktan Ar-Ge ve reçete geliştirme",
+        "aciklama": "Hedef ürün özelliklerine göre reçete ve üretim parametrelerini geliştiririz. Tesis ekibinizle numune sonuçlarını değerlendirerek gerekli revizyonları yaparız.",
+        "aktif": true
+      },
+      {
+        "id": "svc-5",
+        "baslik": "Üretim maliyeti analizi ve tedarik stratejisi",
+        "aciklama": "Hammadde, ambalaj, işçilik, enerji ve fireyi kilogram başına maliyette bir araya getiririz. Tedarik seçeneklerini fiyat, ürün standardı ve teslimat sürekliliği açısından karşılaştırırız.",
+        "aktif": true
+      },
+      {
+        "id": "svc-6",
+        "baslik": "İş gücü ve enerji verimliliği",
+        "aciklama": "Üretimi kişi-saat başına kilogram, enerji tüketimini ise kilogram başına kWh üzerinden inceleriz. Darboğazları ve iyileştirme fırsatlarını ölçüm sonuçlarına göre önceliklendiririz.",
+        "aktif": true
+      },
+      {
+        "id": "svc-7",
+        "baslik": "Pazara giriş ve pazarlama stratejisi",
+        "aciklama": "Ürüne uygun hedef pazarları ve satış kanallarını değerlendiririz. Ürün konumlandırmasını, ambalaj formatını ve ilk müşteri görüşmelerinde kullanılacak ticari teklifi geliştiririz.",
+        "aktif": true
+      },
+      {
+        "id": "svc-8",
+        "baslik": "Sosyal medya ve dijital görünürlük",
+        "aciklama": "Üretim kabiliyetinizi, ürünlerinizi ve uygulama örneklerinizi alıcılara anlatan bir içerik planı oluştururuz. Web sitesi, LinkedIn ve diğer kanallar için paylaşım konularını ve yayın takvimini belirleriz.",
+        "aktif": true
+      }
+    ]
+  },
+  "lineerHat": {
+    "heroBaslik": "Lineer Pişmiş Döner Hattı",
+    "heroAciklama": "Dilimlenmiş dönerin bant üzerinde sürekli pişirilmesiyle maliyeti ve kalite değişkenliğini azaltmayı hedefleyen yöntem.",
+    "hesaplayici": {
+      "gunlukKg": 10000,
+      "birimFiyatEur": 7,
+      "yillikGun": 250,
+      "mevcutFire": 10,
+      "hedefFire": 0.5
+    },
+    "pilotNotu": "Lineer sistemin de kendi teknik riskleri bulunmaktadır. Tel banda yapışma, yağ damlaması, temizlik süresi ve tüm dilimlerde güvenli iç pişme sıcaklığının sağlanması her tesisin kendi reçetesine göre pilot aşamada doğrulanır."
+  },
+  "robotikHat": {
+    "heroBaslik": "Endüstriyel Modüler Robotik Baton Döner Hattı",
+    "heroAciklama": "Emek yoğun modelden kontrollü soğuk zincir ve teknoloji yoğun robotik üretime geçiş danışmanlığı.",
+    "cozumBaslik": "Modüler kalıp, kapalı soğutulmuş kabin ve robotik hat akışı",
+    "olcumNotu": "Hangi istasyonların robotik otomasyona geçeceği, personel tasarrufu ve şoklama verimi her tesisin mevcut kapasitesine göre pilot üretimde ölçülerek belirlenir."
+  },
+  "kubikRobot": {
+    "heroBaslik": "Kübik Döner Robotu",
+    "heroAciklama": "Kübik blok formuyla satış noktasında kapalı, hijyenik ve dijital kontrollü robotik pişirme ve dilimleme robotu.",
+    "dogrulamaNotu": "Performans hedefleri ve teknik özellikler, uygulama koşullarına göre doğrulanmalıdır.",
+    "patentNotuAktif": true,
+    "patentNotuBaslik": "Üretim ve yatırım iş birliği:",
+    "patentNotuMetin": "Ulusal Patent Hakları tarafımıza ait, Kübik Döner Robotumuz henüz üretime geçmemiştir. İlgilenen üreticilerle ve yatırımcılarla görüşmeler yapmaya ve paylaşmaya hazırız.",
+    "ozelliklerSol": [
+      "Kübik formda modül veya blok döner kullanımı",
+      "Kontaminasyon riskini azaltan kapalı sistem",
+      "Mikroorganizma çoğalmasını sınırlandırmaya yönelik tasarım",
+      "Nem ve fire kaybında %5-7 azaltma hedefi",
+      "Otomatik yıkama ve UV-C destekli hijyen sistemi",
+      "İs ve füme aromalarıyla lezzetlendirme",
+      "Özel filtrelerle düşük emisyon; uygun koşullarda bacasız kullanım",
+      "Hibrit gaz ve elektrikle pişirme; eş zamanlı veya ayrı kullanım",
+      "Anlık ve geçmişe dönük uzaktan izleme ve raporlama",
+      "Kabin içi nem, pH ve sıcaklık kontrolü",
+      "Kabin içi soğutma: -5 °C ile +5 °C arası"
+    ],
+    "ozelliklerSag": [
+      "Üç farklı bıçak sistemi: vargel, şerit ve daire",
+      "Tek seferde 280 mm genişliğinde dilimleme",
+      "1-5 mm arasında ayarlanabilir dilim kalınlığı",
+      "Dilimleme öncesi aromatik veya standart yağ uygulaması",
+      "Enerji tüketiminde %40 azaltma hedefi",
+      "Radyan ışımaya karşı korumayı amaçlayan filtreli temperli cam",
+      "10 dakikalık kısa ön pişirme süresi",
+      "Opsiyonel titanyum kaplama; 12 renk seçeneği",
+      "Donuk tavuk, dana, kıyma ve karışık döner kullanımı",
+      "Pastörize edilmiş taze kıyma döner kullanımı",
+      "Uzman döner ustasına ihtiyaç duymadan mağazada döner hazırlama"
+    ]
+  },
+  "hakkimizda": {
+    "heroBaslik": "Bir döner bloğundan bir üretim anlayışına",
+    "heroAciklama": "Kübik, adını bir döner bloğundan aldı; bugün o bakış açısını üretimin bütününe taşıyor.",
+    "paragraf1": "Kübik’in hikâyesi tek bir soruyla başladı: “Döner, dönmek zorunda mı?” Döneri bloklar halinde hazırlasak onu nasıl pişirir, nasıl keser, satış noktasında nasıl servis ederdik? Bu sorular bizi Kübik Döner Robotu’na götürdü. Markamız adını, robot için geliştirdiğimiz döner bloğunun biçiminden aldı.",
+    "paragraf2": "Kübizm bir nesneyi geometrik parçalara ayırıp farklı açılardan görülen yüzleri aynı kompozisyonda bir araya getirir. Kübik Gıda İnovasyon Danışmanlık olarak üretimde benimsediğimiz yöntem de bu düşünceden ilham aldı: süreci adımlarına ayırmak, her adımın ürün ve fabrika üzerindeki etkisini görmek ve parçaları birlikte daha verimli çalışacak şekilde yeniden kurgulamak.",
+    "paragraf3": "Bugün aynı soruyu üretimin tamamına soruyoruz: Bir işi yıllardır aynı şekilde yapıyor olmamız, onun her adımını aynı şekilde sürdürmemizi gerektirir mi?"
+  },
+  "iletisim": {
+    "heroBaslik": "Üretim demosu planlayalım",
+    "heroAciklama": "Tesisinizi ve üretim hedefinizi kısaca paylaşın; demo kapsamını birlikte belirleyelim.",
+    "fotoAlti": "Üretim yöntemini tesisinizde birlikte değerlendiriyor, demo kapsamını ve ölçüm kriterlerini ortak belirliyoruz.",
+    "demoKapsamiMetin": "Ürün ve kapasite bilgilerinize göre önce kısa bir teknik ön görüşme yapıyor; ardından tesisinizde ölçülecek fire, işçilik ve enerji göstergelerini netleştiriyoruz."
+  }
+}
