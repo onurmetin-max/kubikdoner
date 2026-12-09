@@ -1,6 +1,102 @@
 (function () {
   'use strict';
 
+  // Active language detection
+  const pageLang = (document.documentElement.lang || 'tr').toLowerCase().slice(0, 2);
+  const isTr = pageLang === 'tr';
+
+  const I18N = {
+    tr: {
+      locale: 'tr-TR',
+      dayUnit: ' kg / gün',
+      yearUnit: ' kg / yıl',
+      fixedPct: '%0.5',
+      notSpecified: 'Belirtilmedi',
+      title: 'Kübik Teknik Ön Görüşme ve Teklif Talebi',
+      linesLabel: 'İlgilenilen hatlar: ',
+      nameLabel: 'Ad soyad: ',
+      companyLabel: 'Firma: ',
+      brandLabel: 'Marka: ',
+      webLabel: 'Web adresi: ',
+      contactLabel: 'Telefon veya e-posta: ',
+      cityLabel: 'Şehir / Ülke: ',
+      capLabel: 'Mevcut kapasite (kg/gün): ',
+      staffLabel: 'Üretimde çalışan sayısı: ',
+      currentLabel: 'Mevcut üretim özeti: ',
+      subjectPrefix: 'Teknik Ön Görüşme Talebi: ',
+      readyTitle: 'Talebiniz hazırlandı.',
+      readyDesc: 'Doğrudan e-posta veya WhatsApp üzerinden tek tıkla iletebilirsiniz:',
+      sendEmailBtn: 'E-posta ile gönder'
+    },
+    en: {
+      locale: 'en-US',
+      dayUnit: ' kg / day',
+      yearUnit: ' kg / year',
+      fixedPct: '0.5%',
+      notSpecified: 'Not specified',
+      title: 'Kübik Technical Consultation & Quote Request',
+      linesLabel: 'Lines of interest: ',
+      nameLabel: 'Full name: ',
+      companyLabel: 'Company: ',
+      brandLabel: 'Brand: ',
+      webLabel: 'Website: ',
+      contactLabel: 'Phone or email: ',
+      cityLabel: 'City / Country: ',
+      capLabel: 'Current capacity (kg/day): ',
+      staffLabel: 'Production staff: ',
+      currentLabel: 'Current production summary: ',
+      subjectPrefix: 'Technical Consultation Request: ',
+      readyTitle: 'Your request is ready.',
+      readyDesc: 'You can send it with one click via email or WhatsApp:',
+      sendEmailBtn: 'Send via email'
+    },
+    de: {
+      locale: 'de-DE',
+      dayUnit: ' kg / Tag',
+      yearUnit: ' kg / Jahr',
+      fixedPct: '0,5 %',
+      notSpecified: 'Nicht angegeben',
+      title: 'Kübik Technisches Erstgespräch & Angebotsanfrage',
+      linesLabel: 'Gewählte Linien: ',
+      nameLabel: 'Vor- und Nachname: ',
+      companyLabel: 'Unternehmen: ',
+      brandLabel: 'Marke: ',
+      webLabel: 'Website: ',
+      contactLabel: 'Telefon oder E-Mail: ',
+      cityLabel: 'Stadt / Land: ',
+      capLabel: 'Aktuelle Kapazität (kg/Tag): ',
+      staffLabel: 'Produktionsmitarbeiter: ',
+      currentLabel: 'Aktuelle Produktion: ',
+      subjectPrefix: 'Technisches Erstgespräch: ',
+      readyTitle: 'Ihre Anfrage ist bereit.',
+      readyDesc: 'Sie können sie mit einem Klick per E-Mail oder WhatsApp senden:',
+      sendEmailBtn: 'Per E-Mail senden'
+    },
+    es: {
+      locale: 'es-ES',
+      dayUnit: ' kg / día',
+      yearUnit: ' kg / año',
+      fixedPct: '0,5 %',
+      notSpecified: 'No especificado',
+      title: 'Kübik Solicitud de Consulta Técnica y Presupuesto',
+      linesLabel: 'Líneas de interés: ',
+      nameLabel: 'Nombre completo: ',
+      companyLabel: 'Empresa: ',
+      brandLabel: 'Marca: ',
+      webLabel: 'Sitio web: ',
+      contactLabel: 'Teléfono o correo electrónico: ',
+      cityLabel: 'Ciudad / País: ',
+      capLabel: 'Capacidad actual (kg/día): ',
+      staffLabel: 'Personal de producción: ',
+      currentLabel: 'Resumen de producción actual: ',
+      subjectPrefix: 'Solicitud de Consulta Técnica: ',
+      readyTitle: 'Su solicitud está lista.',
+      readyDesc: 'Puede enviarla con un clic por correo electrónico o WhatsApp:',
+      sendEmailBtn: 'Enviar por correo'
+    }
+  };
+  const t = I18N[pageLang] || I18N.tr;
+
   // Active contact config (updated automatically from data/site-content.json)
   let activeContact = {
     eposta: 'bulentyergin@kubikdoner.com',
@@ -67,6 +163,31 @@
     });
   });
 
+  // 2b. FAQ category filter tabs (sss.html)
+  const faqFilterBtns = document.querySelectorAll('[data-faq-filter]');
+  const faqGroups = document.querySelectorAll('[data-faq-group]');
+  if (faqFilterBtns.length && faqGroups.length) {
+    function applyFaqFilter(cat) {
+      faqFilterBtns.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-faq-filter') === cat ? 'true' : 'false');
+      });
+      faqGroups.forEach(function (grp) {
+        grp.hidden = cat !== 'all' && grp.getAttribute('data-faq-group') !== cat;
+      });
+    }
+
+    faqFilterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyFaqFilter(btn.getAttribute('data-faq-filter') || 'all');
+      });
+    });
+
+    const hashCat = (window.location.hash || '').replace(/^#/, '');
+    if (hashCat && document.querySelector('[data-faq-filter="' + hashCat + '"]')) {
+      applyFaqFilter(hashCat);
+    }
+  }
+
   // 3. KVKK Dialog modal
   const kvkkDialog = document.getElementById('kvkk-dialog');
   document.querySelectorAll('[data-open-kvkk]').forEach(function (trigger) {
@@ -96,7 +217,7 @@
     const outAnnualKg = calcRoot.querySelector('[data-out-annual-kg]');
     const outAnnualEur = calcRoot.querySelector('[data-out-annual-eur]');
 
-    const fmtNum = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 });
+    const fmtNum = new Intl.NumberFormat(t.locale, { maximumFractionDigits: 0 });
     const FIXED_LINEAR_LOSS = 0.5;
 
     recalcFire = function () {
@@ -106,15 +227,15 @@
       const tgt = FIXED_LINEAR_LOSS;
       const days = Math.max(0, Number(workDays.value) || 0);
 
-      if (targetLoss) targetLoss.value = '%0.5';
+      if (targetLoss) targetLoss.value = t.fixedPct;
 
       const diffPct = Math.max(0, cur - tgt);
       const gainDaily = (kg * diffPct) / 100;
       const gainAnnualKg = gainDaily * days;
       const gainAnnualEur = gainAnnualKg * eur;
 
-      if (outDailyGain) outDailyGain.textContent = fmtNum.format(Math.round(gainDaily)) + ' kg / gün';
-      if (outAnnualKg) outAnnualKg.textContent = fmtNum.format(Math.round(gainAnnualKg)) + ' kg / yıl';
+      if (outDailyGain) outDailyGain.textContent = fmtNum.format(Math.round(gainDaily)) + t.dayUnit;
+      if (outAnnualKg) outAnnualKg.textContent = fmtNum.format(Math.round(gainAnnualKg)) + t.yearUnit;
       if (outAnnualEur) outAnnualEur.textContent = '€' + fmtNum.format(Math.round(gainAnnualEur));
     };
 
@@ -132,8 +253,9 @@
     const params = new URLSearchParams(window.location.search);
     const hat = params.get('hat');
     if (hat) {
-      const match = demoForm.querySelector('input[name="hat"][data-key="' + hat + '"]');
-      if (match) match.checked = true;
+      demoForm.querySelectorAll('input[name="hat"]').forEach(function (el) {
+        el.checked = el.getAttribute('data-key') === hat;
+      });
     }
 
     demoForm.addEventListener('submit', function (e) {
@@ -144,7 +266,8 @@
       }
 
       const data = new FormData(demoForm);
-      const hatVal = data.get('hat') || 'Belirtilmedi';
+      const hatVals = data.getAll('hat');
+      const hatVal = hatVals.length ? hatVals.join(', ') : t.notSpecified;
       const adSoyad = (data.get('ad_soyad') || '').toString().trim();
       const firma = (data.get('firma') || '').toString().trim();
       const marka = (data.get('marka') || '').toString().trim();
@@ -156,24 +279,24 @@
       const mevcut = (data.get('mevcut_uretim') || '').toString().trim();
 
       const lines = [
-        'Kübik Üretim Demosu ve Teklif Talebi',
-        '------------------------------------',
-        'İlgilenilen hat: ' + hatVal,
-        'Ad soyad: ' + adSoyad,
-        'Firma: ' + firma,
-        marka ? 'Marka: ' + marka : '',
-        web ? 'Web adresi: ' + web : '',
-        'Telefon veya e-posta: ' + iletisim,
-        sehir ? 'Şehir / Ülke: ' + sehir : '',
-        kapasite ? 'Mevcut kapasite (kg/gün): ' + kapasite : '',
-        calisan ? 'Üretimde çalışan sayısı: ' + calisan : '',
-        mevcut ? 'Mevcut üretim özeti: ' + mevcut : ''
+        t.title,
+        '----------------------------------------',
+        t.linesLabel + hatVal,
+        t.nameLabel + adSoyad,
+        t.companyLabel + firma,
+        marka ? t.brandLabel + marka : '',
+        web ? t.webLabel + web : '',
+        t.contactLabel + iletisim,
+        sehir ? t.cityLabel + sehir : '',
+        kapasite ? t.capLabel + kapasite : '',
+        calisan ? t.staffLabel + calisan : '',
+        mevcut ? t.currentLabel + mevcut : ''
       ].filter(Boolean);
 
       const summaryText = lines.join('\n');
       const mailtoHref =
         'mailto:' + activeContact.eposta + '?subject=' +
-        encodeURIComponent('Üretim Demosu Talebi: ' + firma + ' (' + hatVal + ')') +
+        encodeURIComponent(t.subjectPrefix + firma + ' (' + hatVal + ')') +
         '&body=' +
         encodeURIComponent(summaryText);
 
@@ -184,9 +307,9 @@
       if (formStatus) {
         formStatus.hidden = false;
         formStatus.innerHTML =
-          '<strong>Talebiniz hazırlandı.</strong> Doğrudan e-posta veya WhatsApp üzerinden tek tıkla iletebilirsiniz:' +
+          '<strong>' + t.readyTitle + '</strong> ' + t.readyDesc +
           '<div style="margin-top:0.75rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.65rem;">' +
-          '<a class="btn btn-primary btn-sm" href="' + mailtoHref + '">E-posta ile gönder</a>' +
+          '<a class="btn btn-primary btn-sm" href="' + mailtoHref + '">' + t.sendEmailBtn + '</a>' +
           '<a class="btn-wa-icon btn-wa-icon-sm" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp" href="' + waHref + '">' +
           '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.9Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>' +
           '</a>' +
@@ -210,6 +333,8 @@
     document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (a) {
       a.href = a.href.replace(/https:\/\/wa\.me\/\d+/, 'https://wa.me/' + waDigits);
     });
+
+    if (!isTr) return;
 
     // Shared Footer sync
     const footerDesc = document.querySelector('.footer-desc');
@@ -458,7 +583,8 @@
 
   // Load central JSON content cleanly (silent fallback to static HTML if opened over file://)
   if (window.location.protocol !== 'file:') {
-    fetch('data/site-content.json?v=' + Date.now(), { cache: 'no-store' })
+    const contentUrl = (isTr ? 'data/site-content.json' : '../data/site-content.json') + '?v=' + Date.now();
+    fetch(contentUrl, { cache: 'no-store' })
       .then(function (res) { return res.ok ? res.json() : null; })
       .then(function (cfg) { if (cfg) applySiteContent(cfg); })
       .catch(function () { /* keep static HTML defaults */ });
